@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>{% block title %}Common Cents{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+<nav class="shell">
+<a class="brand" href="{{ url_for('index') }}"><span aria-hidden="true">◉</span> Common Cents</a>
+{% if session.get('user') %}
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="quiet">Sign out</button>
+</form>
+{% endif %}
+</nav>
+</header>
+<main class="shell {% block layout %}{% endblock %}">
+{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

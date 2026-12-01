@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block layout %}auth{% endblock %}
+{% block content %}
+<section class="intro">
+<p class="eyebrow">Household budgeting</p>
+<h1>Make room for what matters.</h1>
+<p>Keep your household’s spending and monthly budget in one place.</p>
+</section>
+<section class="card">
+<h2>{{ 'Create an account' if mode == 'register' else 'Sign in' }}</h2>
+<form method="post" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label>Password <input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" maxlength="128" {% if mode == 'register' %}minlength="12" aria-describedby="password-hint"{% endif %} required></label>
+{% if mode == 'register' %}<small id="password-hint">At least 12 characters.</small>{% endif %}
+<button>{{ 'Create account' if mode == 'register' else 'Sign in' }}</button>
+</form>
+<p class="muted">{% if mode == 'register' %}Already have an account? <a href="{{ url_for('auth', mode='login') }}">Sign in</a>{% else %}New to Common Cents? <a href="{{ url_for('auth', mode='register') }}">Create an account</a>{% endif %}</p>
+</section>
+{% endblock %}

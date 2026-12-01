@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Households · Common Cents{% endblock %}
+{% block content %}
+<header class="heading"><h1>Your households</h1></header>
+{% if homes %}
+<div class="homes">
+{% for home in homes %}
+<a class="card home" href="{{ url_for('dashboard', household_id=home.id) }}"><strong>{{ home.name }}</strong><span>{{ home.monthly_limit|money }} CAD per month</span></a>
+{% endfor %}
+</div>
+{% endif %}
+<div class="columns">
+<section class="card">
+<h2>Create a household</h2>
+<form method="post" action="{{ url_for('create_household') }}" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Household name <input name="name" maxlength="80" placeholder="e.g. The Parkers" required></label>
+<label>Monthly budget (CAD) <input name="limit" type="number" min="0" max="9999999.99" step="0.01" required></label>
+<button>Create household</button>
+</form>
+</section>
+<section class="card">
+<h2>Join a household</h2>
+<form method="post" action="{{ url_for('join') }}" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Invite code <input name="code" maxlength="64" autocomplete="off" required></label>
+<button class="secondary">Join household</button>
+</form>
+</section>
+</div>
+{% endblock %}
